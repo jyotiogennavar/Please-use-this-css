@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    optimizePackageImports: ["@icons-pack/react-simple-icons"],
   },
   cacheComponents: true,
   partialPrefetching: true,

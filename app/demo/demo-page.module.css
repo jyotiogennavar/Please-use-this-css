@@ -1,0 +1,17 @@
+.root {
+  display: grid;
+  justify-items: stretch;
+  width: 100%;
+  gap: 1.5rem;
+}
+
+.root > :not(.section) {
+  width: 100%;
+  max-width: 72rem;
+}
+
+.section {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}

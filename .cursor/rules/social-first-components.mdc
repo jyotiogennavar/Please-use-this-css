@@ -1,0 +1,31 @@
+---
+description: Social-first demo components — read guidelines, build for short video export
+globs: app/demo/**/*,social-first-component-video-guidelines.md
+alwaysApply: false
+---
+
+# Social-first components
+
+Demos in this repo are built for **short, polished videos** (X, LinkedIn, Bluesky). **Read [social-first-component-video-guidelines.md](../../social-first-component-video-guidelines.md) in full** at the start of any component build or review, and follow it through completion.
+
+## Priority (when goals conflict)
+
+1. Visual clarity → 2. Text readability → 3. Attention → 4. Flow → 5. Technical accuracy → 6. Polish
+
+If an effect hurts understanding, simplify it.
+
+## Required workflow
+
+**Before coding:** one-sentence takeaway, strongest visual proof, format (comparison / reveal / explanation / interaction), video beats, what to remove.
+
+**While coding:** main visual first; clear text hierarchy; vertical-first framing and safe areas; purposeful motion only; understandable without narration.
+
+**Before calling done:** preview at export size and phone scale; first frame reads instantly; labels legible; payoff held long enough; no edge clipping; works muted. Run the **§11 quality gate** (1–5 per dimension; **no score below 4**; fix clarity/readability with hierarchy/scale/contrast, not more decoration).
+
+## Review output
+
+When reviewing a component, briefly report scores for Clarity, Readability, Attention, Flow, Focus, Accuracy, Polish and list concrete fixes if any dimension is below 4.
+
+## Non-negotiables
+
+One idea per demo; show the result early; motion must direct or explain; design for phone; component is not finished until the exported video passes the final test in the guidelines.

@@ -1,0 +1,109 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  justify-content: start;
+}
+
+@media (min-width: 36rem) {
+  .list {
+    grid-template-columns: repeat(auto-fill, minmax(8.75rem, 9.25rem));
+  }
+}
+
+.item {
+  margin: 0;
+  min-width: 0;
+}
+
+.link {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 7.25rem;
+  height: 100%;
+  padding: 0.7rem 0.75rem;
+  border: var(--border-hairline) solid var(--color-line);
+  border-radius: 0.65rem;
+  background: color-mix(in oklch, var(--color-canvas) 94%, var(--color-ink));
+  box-shadow:
+    0 1px 2px oklch(0 0 0 / 0.04),
+    0 0 0 0.5px oklch(1 0 0 / 0.6) inset;
+  color: inherit;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  touch-action: manipulation;
+  transition-property: border-color, background-color, transform, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 3px;
+}
+
+.link:active {
+  transform: scale(0.97);
+}
+
+.tag {
+  align-self: flex-start;
+  padding: 0.18rem 0.4rem;
+  border-radius: 0.35rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tagReady {
+  background: oklch(0.93 0.055 145);
+  color: oklch(0.38 0.13 145);
+}
+
+.tagProgress {
+  background: oklch(0.94 0.06 85);
+  color: oklch(0.46 0.11 72);
+}
+
+.title {
+  min-width: 0;
+  width: 100%;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    border-color: color-mix(in oklch, var(--color-ink) 22%, transparent);
+    background: color-mix(in oklch, var(--color-ink) 5%, var(--color-canvas));
+    box-shadow:
+      0 2px 8px oklch(0 0 0 / 0.05),
+      0 0 0 0.5px oklch(1 0 0 / 0.7) inset;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+
+  .link:active {
+    transform: none;
+  }
+}

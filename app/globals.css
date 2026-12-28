@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --color-hue: 250;
+  --color-canvas: oklch(0.985 0.006 var(--color-hue));
+  --color-ink: oklch(0.22 0.026 var(--color-hue));
+  --color-muted: oklch(0.45 0.022 var(--color-hue));
+  --color-line: oklch(0.22 0.026 var(--color-hue) / 0.1);
+  --focus-outline: oklch(0.22 0.026 var(--color-hue) / 0.38);
+  --color-accent: oklch(0.38 0.08 var(--color-hue));
+  --color-surface: oklch(1 0 0 / 0.65);
+  --border-hairline: 1px;
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (min-resolution: 2dppx) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --border-hairline: 0.5px;
   }
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-surface: var(--color-canvas);
+    --focus-outline: var(--color-ink);
+  }
+}
+
+html {
+  font-size: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, ui-sans-serif, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  font-optical-sizing: auto;
+}
+
+code,
+kbd,
+samp,
+pre,
+output,
+time {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+main h1 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.875rem, 1.35rem + 1.8vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+main p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--color-muted);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  text-wrap: pretty;
 }

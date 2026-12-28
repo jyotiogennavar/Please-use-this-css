@@ -1,0 +1,130 @@
+.demo {
+  --gap: 16px;
+  --item-border: color-mix(in oklch, var(--color-ink) 62%, transparent);
+  --rule: color-mix(in oklch, var(--color-ink) 78%, transparent);
+  --card-fill: color-mix(in oklch, var(--color-canvas) 92%, var(--color-ink));
+  --card-fill-bordered: color-mix(in oklch, var(--color-ink) 8%, var(--color-canvas));
+  display: grid;
+  justify-items: center;
+  gap: 1.15rem;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.support {
+  display: none;
+  margin: 0;
+  max-width: none;
+  width: min(100%, 57rem);
+  padding: 0.75rem 0.9rem;
+  border: var(--border-hairline) solid var(--color-line);
+  border-radius: 0.75rem;
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+@supports not (row-rule: 1px solid red) {
+  .support {
+    display: block;
+  }
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  gap: 0.55rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.figure figcaption {
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.caption {
+  margin: 0;
+  max-width: none;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.stage {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  width: min(100%, 28rem);
+  min-height: 11rem;
+  padding: 0.85rem;
+  border: var(--border-hairline) solid var(--color-line);
+  border-radius: 0.75rem;
+  background: color-mix(in oklch, var(--color-ink) 3.5%, var(--color-canvas));
+  gap: var(--gap);
+}
+
+.stageRules {
+  background: color-mix(in oklch, var(--color-ink) 2%, var(--color-canvas));
+  column-rule: 2px solid var(--rule);
+  row-rule: 2px solid var(--rule);
+}
+
+.card {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-height: 7.75rem;
+  margin: 0;
+  padding: 0.7rem;
+  border-radius: 0.5rem;
+  background: var(--card-fill);
+}
+
+.cardBordered {
+  border: 2px solid var(--item-border);
+  background: var(--card-fill-bordered);
+}
+
+.skeletonMedia,
+.skeletonLine {
+  display: block;
+  border-radius: 0.35rem;
+  background: color-mix(in oklch, var(--color-ink) 22%, var(--color-canvas));
+}
+
+.skeletonMedia {
+  height: 3.5rem;
+}
+
+.skeletonLine {
+  height: 0.42rem;
+  width: 92%;
+  border-radius: 999px;
+}
+
+.skeletonLineShort {
+  width: 58%;
+}
+
+@media (max-width: 40rem) {
+  .stage {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
+

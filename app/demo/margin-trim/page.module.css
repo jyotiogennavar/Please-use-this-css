@@ -1,0 +1,213 @@
+.demo {
+  --item-margin: 1.5rem;
+  --stage-padding: 0.7rem;
+  --margin-blue: oklch(0.52 0.16 250);
+  --margin-area-fill: color-mix(in oklch, var(--margin-blue) 18%, transparent);
+  --margin-area-stripe: color-mix(in oklch, var(--margin-blue) 48%, transparent);
+  --margin-area-edge: color-mix(in oklch, var(--margin-blue) 38%, transparent);
+  --padding-yellow: oklch(0.78 0.14 95);
+  --padding-area-fill: color-mix(in oklch, var(--padding-yellow) 22%, transparent);
+  --padding-area-stripe: color-mix(in oklch, var(--padding-yellow) 58%, transparent);
+  --padding-area-edge: color-mix(in oklch, var(--padding-yellow) 45%, transparent);
+  --hatch: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 4px,
+    var(--hatch-stripe) 4px,
+    var(--hatch-stripe) 5px
+  );
+  display: grid;
+  justify-items: center;
+  gap: 1.15rem;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.support {
+  display: none;
+  margin: 0;
+  max-width: none;
+  width: min(100%, 57rem);
+  padding: 0.75rem 0.9rem;
+  border: var(--border-hairline) solid var(--color-line);
+  border-radius: 0.75rem;
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+@supports not (margin-trim: block) {
+  .support {
+    display: block;
+  }
+}
+
+.legend {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  max-width: min(100%, 36rem);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legendSwatchMargin,
+.legendSwatchPadding {
+  display: inline-block;
+  width: 1.35rem;
+  height: 0.72rem;
+  border: var(--border-hairline) solid var(--swatch-edge);
+  border-radius: 0.15rem;
+  vertical-align: -0.12rem;
+  background-color: var(--swatch-fill);
+  background-image: var(--hatch);
+}
+
+.legendSwatchMargin {
+  --swatch-fill: var(--margin-area-fill);
+  --swatch-edge: var(--margin-area-edge);
+  --hatch-stripe: var(--margin-area-stripe);
+}
+
+.legendSwatchPadding {
+  --swatch-fill: var(--padding-area-fill);
+  --swatch-edge: var(--padding-area-edge);
+  --hatch-stripe: var(--padding-area-stripe);
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 1rem;
+  width: 100%;
+}
+
+@media (max-width: 40rem) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+.figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  gap: 0.55rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.figure figcaption {
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.caption {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+@media (max-width: 40rem) {
+  .caption {
+    font-size: var(--text-base);
+  }
+}
+
+.stage {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  padding: var(--stage-padding);
+  border: var(--border-hairline) solid var(--padding-area-edge);
+  border-radius: 0.55rem;
+  background-color: var(--padding-area-fill);
+  background-image: var(--hatch);
+  --hatch-stripe: var(--padding-area-stripe);
+  background-clip: border-box;
+  text-align: start;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: var(--stage-padding);
+  border-radius: 0.35rem;
+  background: var(--color-canvas);
+  pointer-events: none;
+}
+
+.stage > * {
+  position: relative;
+}
+
+.stageTrim {
+  margin-trim: block;
+}
+
+.item {
+  position: relative;
+  margin-block: var(--item-margin);
+  margin-inline: 0;
+  padding: 0.7rem 0.85rem;
+  border: var(--border-hairline) solid var(--color-line);
+  border-radius: 0.4rem;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+
+.item::before,
+.itemEnd::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--item-margin);
+  box-sizing: border-box;
+  border: var(--border-hairline) solid var(--margin-area-edge);
+  border-radius: 0.2rem;
+  background-color: var(--margin-area-fill);
+  --hatch-stripe: var(--margin-area-stripe);
+  background-image: var(--hatch);
+  pointer-events: none;
+}
+
+.item::before {
+  bottom: 100%;
+}
+
+.itemEnd::after {
+  top: 100%;
+}
+
+@supports (margin-trim: block) {
+  .stageTrim .itemStart::before,
+  .stageTrim .itemEnd::after {
+    content: none;
+  }
+}
