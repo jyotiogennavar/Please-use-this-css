@@ -29,4 +29,9 @@ export const demos: DemoEntry[] = [
     title: "Scroll-triggered animations",
     status: "progress",
   },
+  {
+    slug: "form-scroll-snap",
+    title: "Testimonial scroll snap",
+    status: "ready",
+  },
 ];
