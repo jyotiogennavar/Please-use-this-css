@@ -1,0 +1,131 @@
+.demo {
+  --stage-padding-block: 0.85rem;
+  --stage-padding-inline: 0.95rem;
+  --guide-inset: calc(var(--stage-padding-inline) - 2.5px);
+  --quote-width: 12.25rem;
+  --guide-accent: color-mix(in oklch, var(--color-accent) 78%, var(--color-ink));
+  display: grid;
+  justify-items: center;
+  gap: 1.15rem;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: max(1rem, env(safe-area-inset-left, 0px))
+    max(1rem, env(safe-area-inset-right, 0px));
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  align-items: start;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+@media (max-width: 40rem) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+.figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  gap: 0.85rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.figure figcaption {
+  color: var(--color-ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.caption {
+  margin: 0;
+  max-width: min(100%, 18rem);
+  color: var(--color-ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.stage {
+  position: relative;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--stage-padding-block) var(--stage-padding-inline);
+  border: var(--border-hairline) solid var(--color-line);
+  border-radius: 0.85rem;
+  background: color-mix(in oklch, var(--color-ink) 2.5%, var(--color-canvas));
+  box-shadow:
+    0 1px 3px oklch(0 0 0 / 0.05),
+    0 0 0 0.5px var(--color-inset-highlight) inset;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: var(--stage-padding-block);
+  bottom: var(--stage-padding-block);
+  inset-inline-start: var(--guide-inset);
+  width: 1.5px;
+  border-radius: 0.75px;
+  background: var(--guide-accent);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.quoteNone,
+.quoteHang {
+  position: relative;
+  z-index: 0;
+  margin: 0;
+  width: var(--quote-width);
+  max-width: 100%;
+  color: var(--color-ink);
+  font-family: var(--font-serif), "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: clamp(0.92rem, 2.65vw, 1.05rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.48;
+  text-align: start;
+  text-rendering: optimizeLegibility;
+  text-wrap: pretty;
+  hyphens: none;
+}
+
+.quoteNone {
+  hanging-punctuation: none;
+}
+
+.quoteHang {
+  text-indent: -0.45em;
+  hanging-punctuation: none;
+}
+
+@supports (hanging-punctuation: first) {
+  .quoteHang {
+    text-indent: 0;
+    hanging-punctuation: first;
+  }
+}
+
+.quoteNone::selection,
+.quoteHang::selection {
+  background: color-mix(in oklch, var(--color-accent) 22%, var(--color-canvas));
+  color: var(--color-ink);
+}

@@ -1,0 +1,260 @@
+.demo {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.controls {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+  width: 100%;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.legend {
+  flex: none;
+  min-width: 5.75rem;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: start;
+  user-select: none;
+}
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.slider {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 0.45rem;
+  border-radius: 999px;
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.4rem;
+  border: 0;
+  border-radius: 32%;
+  corner-shape: squircle;
+  background: var(--color-ink);
+}
+
+.slider::-moz-range-track {
+  height: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+}
+
+.slider::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0;
+  border-radius: 32%;
+  background: var(--color-ink);
+}
+
+.hueSlider::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    90deg,
+    oklch(0.7 0.14 0),
+    oklch(0.7 0.14 60),
+    oklch(0.7 0.14 120),
+    oklch(0.7 0.14 180),
+    oklch(0.7 0.14 240),
+    oklch(0.7 0.14 300),
+    oklch(0.7 0.14 360)
+  );
+}
+
+.hueSlider::-moz-range-track {
+  background: linear-gradient(
+    90deg,
+    oklch(0.7 0.14 0),
+    oklch(0.7 0.14 60),
+    oklch(0.7 0.14 120),
+    oklch(0.7 0.14 180),
+    oklch(0.7 0.14 240),
+    oklch(0.7 0.14 300),
+    oklch(0.7 0.14 360)
+  );
+}
+
+.value {
+  flex: none;
+  min-width: 3.25rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  text-align: end;
+}
+
+.hueValue {
+  min-width: 3.5rem;
+}
+
+.compareBox {
+  position: relative;
+  width: min(100%, 20rem);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: var(--color-canvas);
+  box-shadow:
+    0 1px 2px oklch(0 0 0 / 0.05),
+    0 12px 40px oklch(0 0 0 / 0.1);
+  touch-action: pan-x;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.compareLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.compareOklch {
+  z-index: 1;
+}
+
+.compareBadge {
+  position: absolute;
+  z-index: 3;
+  top: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.compareBadgeHsl {
+  left: 0.85rem;
+  background: oklch(0.28 0.02 var(--color-hue) / 0.88);
+  color: oklch(0.98 0.006 var(--color-hue));
+}
+
+.compareBadgeOklch {
+  right: 0.85rem;
+  background: oklch(0.28 0.02 var(--color-hue) / 0.88);
+  color: oklch(0.98 0.006 var(--color-hue));
+}
+
+.compareDivider {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 0.125rem;
+  margin-left: -0.0625rem;
+  background: oklch(1 0 0 / 0.92);
+  box-shadow: 0 0 0 0.5px oklch(0 0 0 / 0.14);
+  pointer-events: none;
+}
+
+.compareHandle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background: oklch(1 0 0);
+  box-shadow:
+    0 1px 2px oklch(0 0 0 / 0.12),
+    0 0 0 0.5px oklch(0 0 0 / 0.08);
+  transform: translate(-50%, -50%);
+}
+
+.compareIcon {
+  display: block;
+  flex: none;
+  color: oklch(0.22 0.02 var(--color-hue));
+}
+
+.compareRange {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.compareRange:focus-visible {
+  outline: none;
+}
+
+.compareBox:focus-within .compareHandle {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 3px;
+}
+
+.compareRange::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.compareRange::-webkit-slider-thumb {
+  appearance: none;
+  width: 2rem;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.compareRange::-moz-range-track {
+  height: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.compareRange::-moz-range-thumb {
+  width: 2rem;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: ew-resize;
+}

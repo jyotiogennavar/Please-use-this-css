@@ -1,0 +1,10 @@
+{
+  "seed": 48291,
+  "mode": "dropped",
+  "size": 3,
+  "sink": 3,
+  "weight": 600,
+  "accentHue": 250,
+  "accentChroma": 0.09,
+  "accentLightness": 0.42
+}

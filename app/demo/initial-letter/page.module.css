@@ -1,0 +1,108 @@
+.demo {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: max(1rem, env(safe-area-inset-left, 0px))
+    max(1rem, env(safe-area-inset-right, 0px));
+}
+
+.support {
+  display: none;
+  margin: 0;
+  max-width: none;
+  width: min(100%, 40rem);
+  padding: 0.75rem 0.9rem;
+  border: var(--border-hairline) solid var(--color-line);
+  border-radius: 0.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@supports not (initial-letter: 1) {
+  .support {
+    display: block;
+  }
+
+  .heroStage {
+    opacity: 0.55;
+  }
+}
+
+.heroFigure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.heroStage {
+  --cap-accent: var(--color-accent);
+  box-sizing: border-box;
+  width: min(100%, 26rem);
+  padding: 0.95rem 1.1rem 1.05rem;
+  border: var(--border-hairline) solid var(--color-line);
+  border-radius: 0.85rem;
+  background: color-mix(in oklch, var(--color-ink) 2.5%, var(--color-canvas));
+  box-shadow:
+    0 1px 3px oklch(0 0 0 / 0.05),
+    0 0 0 0.5px var(--color-inset-highlight) inset;
+  font-family: var(--font-serif), "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: clamp(0.98rem, 2.9vw, 1.1rem);
+  line-height: 1.62;
+}
+
+.prose {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  line-height: inherit;
+  text-align: start;
+  text-rendering: optimizeLegibility;
+  text-wrap: pretty;
+  hyphens: none;
+  hanging-punctuation: first allow-end;
+}
+
+.prose::selection {
+  background: color-mix(in oklch, var(--color-accent) 22%, var(--color-canvas));
+  color: var(--color-ink);
+}
+
+.proseModern::first-letter {
+  font-weight: 600;
+  color: var(--cap-accent);
+}
+
+@supports (initial-letter: 1) {
+  .proseModern::first-letter {
+    float: none;
+    margin: 0;
+    margin-inline-end: 0.12em;
+    padding-inline-end: 0.04em;
+    -webkit-initial-letter: 3 3;
+    initial-letter: 3 3;
+    -webkit-initial-letter-align: alphabetic;
+    initial-letter-align: alphabetic;
+  }
+}
+
+@supports not (initial-letter: 1) {
+  .proseModern::first-letter {
+    float: left;
+    margin: 0.02em 0.12em 0 0;
+    font-size: 3.35em;
+    line-height: 0.78;
+  }
+}

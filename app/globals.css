@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-:root {
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
   color-scheme: light;
   --color-hue: 250;
   --color-canvas: oklch(0.985 0.006 var(--color-hue));
@@ -10,12 +13,27 @@
   --focus-outline: oklch(0.22 0.026 var(--color-hue) / 0.38);
   --color-accent: oklch(0.38 0.08 var(--color-hue));
   --color-surface: oklch(1 0 0 / 0.65);
+  --color-inset-highlight: oklch(1 0 0 / 0.6);
   --border-hairline: 1px;
   --background: var(--color-canvas);
   --foreground: var(--color-ink);
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-lg: 1.1875rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: oklch(0.155 0.022 var(--color-hue));
+  --color-ink: oklch(0.93 0.014 var(--color-hue));
+  --color-muted: oklch(0.67 0.02 var(--color-hue));
+  --color-line: oklch(0.93 0.014 var(--color-hue) / 0.14);
+  --focus-outline: oklch(0.93 0.014 var(--color-hue) / 0.42);
+  --color-accent: oklch(0.74 0.11 var(--color-hue));
+  --color-surface: oklch(0.2 0.024 var(--color-hue) / 0.78);
+  --color-inset-highlight: oklch(1 0 0 / 0.09);
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
 }
 
 @theme inline {
@@ -32,7 +50,9 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  :root {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
     --color-surface: var(--color-canvas);
     --focus-outline: var(--color-ink);
   }
@@ -52,6 +72,7 @@ body {
   font-size: var(--text-base);
   line-height: 1.55;
   font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
 }
 
 code,

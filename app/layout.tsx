@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
+import { ThemeInit } from "./components/theme-init";
+import { ThemeToggle } from "./components/theme-toggle";
 import "./globals.css";
 import styles from "./layout.module.css";
 
@@ -27,8 +29,11 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  colorScheme: "light",
-  themeColor: "#fafbfc",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafbfc" },
+    { media: "(prefers-color-scheme: dark)", color: "#12131a" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,7 +41,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable}`}
+      data-theme="light"
+      suppressHydrationWarning
     >
+      <head>
+        <ThemeInit />
+      </head>
       <body className={styles.body}>
         <a className={styles.skipLink} href="#content">
           Skip to content
@@ -51,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 CSS and JavaScript demos
               </p>
             </div>
+            <ThemeToggle />
           </div>
         </header>
         <main id="content" className={styles.main}>

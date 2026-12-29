@@ -238,7 +238,7 @@
   background: color-mix(in oklch, var(--color-ink) 3%, var(--color-canvas));
   box-shadow:
     0 1px 3px oklch(0 0 0 / 0.05),
-    0 0 0 0.5px oklch(1 0 0 / 0.55) inset;
+    0 0 0 0.5px var(--color-inset-highlight) inset;
   text-align: start;
   scrollbar-gutter: stable;
   scroll-timeline: --panel block;

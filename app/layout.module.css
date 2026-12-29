@@ -40,7 +40,7 @@
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: var(--border-hairline) solid
     color-mix(in oklch, var(--color-ink) 8%, transparent);
-  box-shadow: 0 1px 0 oklch(1 0 0 / 0.55) inset;
+  box-shadow: 0 1px 0 var(--color-inset-highlight) inset;
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -54,7 +54,8 @@
 .headerInner {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.75rem 1.5rem;
   width: min(72rem, calc(100% - 2rem));
   margin-inline: auto;

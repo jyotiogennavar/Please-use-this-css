@@ -1,0 +1,53 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 0.55rem;
+  border: var(--border-hairline) solid var(--color-line);
+  background: color-mix(in oklch, var(--color-ink) 4%, var(--color-canvas));
+}
+
+.option {
+  appearance: none;
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 560;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    color 120ms ease-out,
+    background-color 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.option[aria-pressed="true"] {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  box-shadow:
+    0 1px 2px color-mix(in oklch, var(--color-ink) 10%, transparent),
+    0 0 0 var(--border-hairline) var(--color-line);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:not([aria-pressed="true"]):hover {
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option {
+    transition: none;
+  }
+}
